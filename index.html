@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anushka Devidas Waghmare | Cyber Security Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050a14;
+      --surface: rgba(13, 22, 39, 0.85);
+      --surface-hover: rgba(19, 33, 58, 0.95);
+      --cyber-green: #00f5d4;
+      --cyber-blue: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(0, 245, 212, 0.18);
+      --glow: 0 0 20px rgba(0, 245, 212, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
+        linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 212, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(5, 10, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      z-index: 100;
+    }
+    .logo-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--cyber-green);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .logo-text:hover {
+      border-color: var(--cyber-green);
+      box-shadow: var(--glow);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyber-green); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 5%; }
+
+    .admin-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: var(--surface);
+      color: var(--amber);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-btn:hover {
+      border-color: var(--amber);
+      background: var(--surface-hover);
+    }
+    .admin-btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .admin-panel {
+      background: rgba(9, 17, 33, 0.95);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.8rem;
+    }
+    .admin-panel h3 {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--amber);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+    label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background: #040811;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 6px;
+      color: var(--text);
+      margin-top: 0.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+    }
+    .hidden { display: none; }
+
+    header.hero {
+      padding: 4.2rem 0 3.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(0, 245, 212, 0.1);
+      color: var(--cyber-green);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 55%, #00f5d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .objective {
+      color: var(--muted);
+      max-width: 820px;
+      font-size: 1.04rem;
+      margin-bottom: 1rem;
+    }
+    .about-details {
+      color: #cbd5e1;
+      max-width: 820px;
+      font-size: 0.98rem;
+      margin-bottom: 1.4rem;
+    }
+    .about-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.9rem;
+    }
+    .highlight-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--cyber-blue);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.75rem 1.45rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyber-green), var(--cyber-blue));
+      color: #040812;
+      border: none;
+      box-shadow: 0 4px 18px rgba(0, 245, 212, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0, 245, 212, 0.38); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn-outline:hover {
+      border-color: var(--cyber-green);
+      color: var(--cyber-green);
+      transform: translateY(-2px);
+    }
+
+    section { padding: 3.3rem 0; border-bottom: 1px solid var(--border); }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.65rem;
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyber-green);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    h2 { font-size: 1.6rem; color: #fff; font-weight: 700; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.3rem;
+    }
+    .card, .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.45rem;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card { margin-bottom: 1.2rem; }
+    .card:hover, .project-card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+    .card::before, .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue), transparent);
+      opacity: 0.7;
+    }
+    .card h3 {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyber-green);
+      font-size: 1.03rem;
+      margin-bottom: 0.8rem;
+    }
+    .project-card h3 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+    .sub-text {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyber-blue);
+      font-size: 0.82rem;
+      margin-bottom: 0.65rem;
+    }
+    .desc-text { color: var(--muted); font-size: 0.95rem; }
+
+    .points-list {
+      margin-top: 0.75rem;
+      padding-left: 1.2rem;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .points-list li { margin-bottom: 0.35rem; }
+    .points-list li::marker { color: var(--cyber-green); }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.95rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      background: rgba(0, 245, 212, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cyber-green);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .ref-link:hover {
+      background: rgba(0, 245, 212, 0.18);
+      border-color: var(--cyber-green);
+      transform: translateY(-1px);
+    }
+
+    .card-actions {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: rgba(56, 189, 248, 0.08);
+      color: #e2e8f0;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.2s;
+    }
+    .tag:hover {
+      border-color: var(--cyber-green);
+      color: var(--cyber-green);
+      background: rgba(0, 245, 212, 0.1);
+    }
+
+    .edu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyber-green);
+      padding: 1.2rem 1.45rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      transition: all 0.2s ease;
+    }
+    .edu-item:hover {
+      border-color: rgba(0, 245, 212, 0.45);
+      background: var(--surface-hover);
+    }
+    .edu-item h3 { font-size: 1.06rem; color: #fff; }
+    .edu-meta {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyber-blue);
+      font-size: 0.86rem;
+      margin-top: 0.25rem;
+    }
+
+    footer { padding: 3rem 0; text-align: center; color: var(--muted); }
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+    .contact-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .contact-pill:hover {
+      border-color: var(--cyber-green);
+      color: var(--cyber-green);
+    }
+    .loading {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyber-green);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about" class="logo-text">AW</a>
+    <div class="nav-wrap">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Technical Skills</a></li>
+        <li><a href="#projects">Labs &amp; Projects</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certs">Certs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      {% if is_admin %}
+        <button class="admin-btn admin-btn-danger" onclick="logoutAdmin()">Logout Admin</button>
+      {% else %}
+        <button class="admin-btn" onclick="toggleLoginBox()">Admin Login</button>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="login-box" class="admin-panel hidden">
+      <h3>[AUTH] Admin Module Access</h3>
+      <div class="form-grid">
+        <div>
+          <label>Username</label>
+          <input id="login-user" type="text" placeholder="admin" />
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="login-pass" type="password" placeholder="••••••••" />
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top: 1rem;" onclick="loginAdmin()">Authenticate</button>
+      <span id="login-msg" style="color: #fca5a5; margin-left: 0.75rem; font-size: 0.85rem;"></span>
+    </div>
+
+    {% if is_admin %}
+    <div class="admin-panel">
+      <h3>[ADMIN MODULE] Live Database Manager</h3>
+
+      <details style="margin-bottom: 1.2rem;">
+        <summary style="cursor: pointer; color: var(--cyber-blue); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+          1. Edit Profile Header &amp; Contact Details
+        </summary>
+        <div class="form-grid" style="margin-top: 0.6rem;">
+          <div><label>Full Name</label><input id="p-name" type="text" /></div>
+          <div><label>Role / Headline</label><input id="p-role" type="text" /></div>
+          <div><label>Location</label><input id="p-location" type="text" /></div>
+          <div><label>Email</label><input id="p-email" type="email" /></div>
+          <div><label>LinkedIn URL</label><input id="p-linkedin" type="text" /></div>
+          <div><label>GitHub URL</label><input id="p-github" type="text" /></div>
+        </div>
+        <label>About Summary</label>
+        <textarea id="p-about" rows="3"></textarea>
+        <button class="btn btn-primary" style="margin-top: 0.75rem;" onclick="saveProfile()">Update Profile</button>
+      </details>
+
+      <details open>
+        <summary style="cursor: pointer; color: var(--cyber-blue); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+          2. Add New or Edit Entry
+        </summary>
+        <input id="item-id" type="hidden" />
+        <div class="form-grid" style="margin-top: 0.6rem;">
+          <div>
+            <label>Section</label>
+            <select id="item-section">
+              <option value="case_study">Case Study</option>
+              <option value="project">Labs &amp; Projects</option>
+              <option value="skill">Technical Skills</option>
+              <option value="education">Education</option>
+              <option value="certification">Certifications</option>
+            </select>
+          </div>
+          <div><label>Title</label><input id="item-title" type="text" placeholder="Enter title" /></div>
+          <div><label>Subtitle</label><input id="item-subtitle" type="text" placeholder="Enter subtitle / stack / year" /></div>
+          <div>
+            <label>Attach PDF (.pdf)</label>
+            <input id="item-pdf" type="file" accept=".pdf" />
+            <label style="margin-top: 0.35rem;">GitHub URL or PDF Path</label>
+            <input id="item-link" type="text" placeholder="https://github.com/anushka7354/..." />
+          </div>
+        </div>
+        <label>Description</label>
+        <textarea id="item-desc" rows="2" placeholder="Enter description (comma-separated for skills)"></textarea>
+        <label>Key Points (one per line)</label>
+        <textarea id="item-points" rows="4" placeholder="Enter key bullet points, one per line"></textarea>
+        <div style="margin-top: 0.85rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="saveItem()">Save Entry</button>
+          <button class="btn btn-outline" onclick="clearItemForm()">Clear</button>
+        </div>
+      </details>
+    </div>
+    {% endif %}
+
+    <header class="hero" id="about">
+      <span class="badge">NETWORK SECURITY • INTRUSION PREVENTION • LAB PRACTICE</span>
+      <h1 id="view-name">ANUSHKA DEVIDAS WAGHMARE</h1>
+      <p class="objective" id="view-about">
+        MCA graduate with practical lab experience in network security, packet analysis, intrusion prevention, and enterprise network setup, building toward an entry-level Cyber Security, SOC, or IT Infrastructure role.
+      </p>
+      <p class="about-details">
+        I regularly practice hands-on labs using Kali Linux, Ubuntu Server, Windows CLI, Wireshark, Nmap, Burp Suite, Suricata, pfSense, and Cisco Packet Tracer—focusing on traffic inspection, VLANs/subnetting, web vulnerability testing, and incident response fundamentals.
+      </p>
+      <div class="about-highlights">
+        <span class="highlight-chip">Target: SOC / Cyber Security / IT Support</span>
+        <span class="highlight-chip">Labs: VirtualBox • Kali • Ubuntu • Packet Tracer</span>
+        <span class="highlight-chip" id="view-loc-chip">Location: Pune, Maharashtra</span>
+      </div>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">Labs &amp; Projects</a>
+        <a id="hero-linkedin" href="https://www.linkedin.com/in/anushka-waghmare-37a601244/" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a id="hero-github" href="https://github.com/anushka7354" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </header>
+
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag"></span>
+        <h2>Technical Skills</h2>
+      </div>
+      <div id="skills-container" class="grid">
+        <p class="loading">&gt; Loading skills...</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag"></span>
+        <h2>Labs &amp; Projects</h2>
+      </div>
+      <div id="projects-container">
+        <p class="loading">&gt; Loading projects...</p>
+      </div>
+    </section>
+
+    <section id="case-studies">
+      <div class="section-header">
+        <span class="section-tag"></span>
+        <h2>Forensic Case Studies</h2>
+      </div>
+      <div id="case-studies-container">
+        <p class="loading">&gt; Loading case studies...</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-header">
+        <span class="section-tag"></span>
+        <h2>Education</h2>
+      </div>
+      <div id="education-container">
+        <p class="loading">&gt; Loading education...</p>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="section-header">
+        <span class="section-tag"></span>
+        <h2>Certifications</h2>
+      </div>
+      <div id="certifications-container">
+        <p class="loading">&gt; Loading certifications...</p>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="section-header" style="justify-content: center;">
+        <span class="section-tag"></span>
+        <h2>Contact</h2>
+      </div>
+      <div id="view-contact" class="contact-grid">
+        <span class="contact-pill">LOC: Pune, Maharashtra</span>
+        <a class="contact-pill" href="mailto:anushkawaghmare7354@gmail.com">anushkawaghmare7354@gmail.com</a>
+        <a class="contact-pill" href="https://www.linkedin.com/in/anushka-waghmare-37a601244/" target="_blank">LinkedIn Profile &nearr;</a>
+        <a class="contact-pill" href="https://github.com/anushka7354" target="_blank">GitHub Profile &nearr;</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const IS_ADMIN = {{ 'true' if is_admin else 'false' }};
+    let allItems = [];
+    let hiddenFallbackKeys = JSON.parse(localStorage.getItem("hiddenFallbackKeys") || "[]");
+
+    const FALLBACK_ITEMS = [
+      { id: -1, section: "skill", title: "Cybersecurity & Tools", subtitle: "", description: "Wireshark, Scapy, Nmap, Burp Suite, Suricata IPS, pfSense, Vulnerability Management, Incident Response Fundamentals", points: "", link: "" },
+      { id: -2, section: "skill", title: "Networking", subtitle: "", description: "OSI Model, TCP/IP, Subnetting, VLANs, Trunking, Static Routing, NAT, DHCP, DNS, Cisco Packet Tracer", points: "", link: "" },
+      { id: -3, section: "skill", title: "Operating Systems", subtitle: "", description: "Kali Linux, Windows CLI, Linux Shell", points: "", link: "" },
+      { id: -4, section: "skill", title: "Web & Databases", subtitle: "", description: "HTML5, CSS3, WordPress, SQL", points: "", link: "" },
+      { id: -5, section: "project", title: "Real-Time Network Intrusion Prevention System (IPS) & Threat Telemetry Dashboard", subtitle: "pfSense • Suricata • Ubuntu • Kali Linux • OWASP BWA", description: "Integrated pfSense and Suricata IPS to detect and block web attacks, including SQL Injection, Cross-Site Scripting (XSS), and Path Traversal. Simulated network attacks using Kali Linux against OWASP Broken Web Applications (BWA). Developed an Ubuntu-based dashboard for real-time Suricata alert monitoring and threat telemetry visualization.", points: "", link: "https://github.com/anushka7354" },
+      { id: -6, section: "project", title: "Network Design and Configuration using Cisco Packet Tracer", subtitle: "Cisco Packet Tracer • VLANs • Static Routing", description: "Designed and configured a small enterprise-level network with routers, switches, and end devices. Implemented IP addressing and subnetting, configured VLANs, and applied static routing to enable inter-network communication. Verified connectivity using ping and traceroute commands.", points: "", link: "https://github.com/anushka7354" },
+      { id: -7, section: "education", title: "Master of Computer Applications (MCA)", subtitle: "2025 | 73.43%", description: "Abhinav Education Society, Institute of Management Research, Savitribai Phule Pune University", points: "", link: "" },
+      { id: -8, section: "education", title: "Bachelor of Computer Applications (BCA)", subtitle: "2023 | 70.24%", description: "Tuljaram Chaturchand College, Baramati, Savitribai Phule Pune University", points: "", link: "" },
+      { id: -9, section: "certification", title: "CyberShikshaa Plus Security Training", subtitle: "Tata STRIVE & Tata iON", description: "Comprehensive curriculum covering network security, defense-in-depth, vulnerability management, and incident response fundamentals.", points: "", link: "" },
+      { id: -10, section: "certification", title: "Networking Basics", subtitle: "Cisco Networking Academy | 2025", description: "Foundational networking concepts including OSI/TCP-IP models, IP addressing, routing, switching, and network troubleshooting.", points: "", link: "" }
+    ];
+
+    function itemKey(item) {
+      return `${(item.section || "").toLowerCase()}::${(item.title || "").toLowerCase()}`;
+    }
+
+    function toggleLoginBox() {
+      document.getElementById("login-box").classList.toggle("hidden");
+    }
+
+    async function loginAdmin() {
+      const username = document.getElementById("login-user").value;
+      const password = document.getElementById("login-pass").value;
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      if (res.ok) {
+        location.reload();
+      } else {
+        document.getElementById("login-msg").textContent = "Invalid admin credentials.";
+      }
+    }
+
+    async function logoutAdmin() {
+      await fetch("/api/logout", { method: "POST" });
+      location.reload();
+    }
+
+    function renderPointsHtml(rawPoints) {
+      if (!rawPoints) return "";
+      const lines = rawPoints.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (!lines.length) return "";
+      return `<ul class="points-list">${lines.map(pt => `<li>${pt}</li>`).join("")}</ul>`;
+    }
+
+    function adminButtons(item) {
+      if (!IS_ADMIN) return "";
+      return `
+        <div class="card-actions">
+          <button class="admin-btn" onclick="populateEditForm(${item.id})">Edit</button>
+          <button class="admin-btn admin-btn-danger" onclick="deleteItem(${item.id})">Delete</button>
+        </div>
+      `;
+    }
+
+    function renderItems(dbItems) {
+      const merged = [...dbItems];
+      FALLBACK_ITEMS.forEach(fb => {
+        const key = itemKey(fb);
+        if (hiddenFallbackKeys.includes(key)) return;
+        const exists = merged.some(d => itemKey(d) === key);
+        if (!exists) merged.push(fb);
+      });
+      allItems = merged;
+
+      const skillsEl = document.getElementById("skills-container");
+      const projectsEl = document.getElementById("projects-container");
+      const casesEl = document.getElementById("case-studies-container");
+      const eduEl = document.getElementById("education-container");
+      const certEl = document.getElementById("certifications-container");
+
+      skillsEl.innerHTML = "";
+      projectsEl.innerHTML = "";
+      casesEl.innerHTML = "";
+      eduEl.innerHTML = "";
+      certEl.innerHTML = "";
+
+      merged.forEach(item => {
+        const cat = (item.section || "").toLowerCase();
+
+        if (cat === "skill") {
+          const tags = (item.description || "").split(",").map(s => `<span class="tag">${s.trim()}</span>`).filter(Boolean).join("");
+          skillsEl.innerHTML += `<div class="card"><h3>// ${item.title}</h3><div class="tag-list">${tags}</div>${adminButtons(item)}</div>`;
+        } else if (cat === "project") {
+          const githubUrl = (item.link && item.link.trim()) ? item.link.trim() : "https://github.com/anushka7354";
+          const linkLabel = (item.link && item.link.toLowerCase().endsWith(".pdf"))
+            ? "View PDF / Details &rarr;"
+            : "View on GitHub &nearr;";
+
+          projectsEl.innerHTML += `
+            <div class="project-card">
+              <h3>${item.title}</h3>
+              ${item.subtitle ? `<div class="sub-text">[ ${item.subtitle} ]</div>` : ""}
+              <p class="desc-text">${item.description || ""}</p>
+              ${renderPointsHtml(item.points)}
+              <a class="ref-link" href="${githubUrl}" target="_blank" rel="noopener">${linkLabel}</a>
+              ${adminButtons(item)}
+            </div>`;
+        } else if (cat === "case_study") {
+          casesEl.innerHTML += `
+            <div class="project-card">
+              <h3>${item.title}</h3>
+              ${item.subtitle ? `<div class="sub-text">[ ${item.subtitle} ]</div>` : ""}
+              <p class="desc-text">${item.description || ""}</p>
+              ${renderPointsHtml(item.points)}
+              ${item.link ? `<a class="ref-link" href="${item.link}" target="_blank" rel="noopener">View Full PDF Report &rarr;</a>` : ""}
+              ${adminButtons(item)}
+            </div>`;
+        } else if (cat === "education") {
+          eduEl.innerHTML += `
+            <div class="edu-item">
+              <h3>${item.title} ${item.subtitle ? `<span style="color:#00f5d4;">| ${item.subtitle}</span>` : ""}</h3>
+              <p class="desc-text">${item.description || ""}</p>
+              ${renderPointsHtml(item.points)}
+              ${adminButtons(item)}
+            </div>`;
+        } else if (cat === "certification") {
+          certEl.innerHTML += `
+            <div class="edu-item">
+              <h3>${item.title}</h3>
+              ${item.subtitle ? `<div class="edu-meta">${item.subtitle}</div>` : ""}
+              ${item.description ? `<p class="desc-text">${item.description}</p>` : ""}
+              ${renderPointsHtml(item.points)}
+              ${adminButtons(item)}
+            </div>`;
+        }
+      });
+
+      if (!casesEl.innerHTML.trim()) {
+        casesEl.innerHTML = `<div class="project-card"><p class="desc-text">No case studies available.</p></div>`;
+      }
+    }
+
+    async function loadPortfolio() {
+      try {
+        const res = await fetch("/api/portfolio", { cache: "no-store" });
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const p = data.profile;
+
+        if (p) {
+          document.getElementById("view-name").textContent = (p.name || "").toUpperCase();
+          if (p.about) document.getElementById("view-about").textContent = p.about;
+          if (p.location) document.getElementById("view-loc-chip").textContent = `Location: ${p.location}`;
+          if (p.linkedin) document.getElementById("hero-linkedin").href = p.linkedin;
+          if (p.github) document.getElementById("hero-github").href = p.github;
+
+          document.getElementById("view-contact").innerHTML = `
+            <span class="contact-pill">LOC: ${p.location}</span>
+            <a class="contact-pill" href="mailto:${p.email}">${p.email}</a>
+            <a class="contact-pill" href="${p.linkedin}" target="_blank">LinkedIn Profile &nearr;</a>
+            <a class="contact-pill" href="${p.github}" target="_blank">GitHub Profile &nearr;</a>
+          `;
+
+          if (IS_ADMIN) {
+            document.getElementById("p-name").value = p.name || "";
+            document.getElementById("p-role").value = p.role || "";
+            document.getElementById("p-location").value = p.location || "";
+            document.getElementById("p-email").value = p.email || "";
+            document.getElementById("p-linkedin").value = p.linkedin || "";
+            document.getElementById("p-github").value = p.github || "";
+            document.getElementById("p-about").value = p.about || "";
+          }
+        }
+
+        renderItems(data.items || []);
+      } catch (err) {
+        renderItems([]);
+      }
+    }
+
+    async function saveProfile() {
+      const payload = {
+        name: document.getElementById("p-name").value,
+        role: document.getElementById("p-role").value,
+        location: document.getElementById("p-location").value,
+        email: document.getElementById("p-email").value,
+        linkedin: document.getElementById("p-linkedin").value,
+        github: document.getElementById("p-github").value,
+        about: document.getElementById("p-about").value
+      };
+      await fetch("/api/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      loadPortfolio();
+    }
+
+    function populateEditForm(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById("item-id").value = item.id > 0 ? item.id : "";
+      document.getElementById("item-section").value = item.section;
+      document.getElementById("item-title").value = item.title;
+      document.getElementById("item-subtitle").value = item.subtitle || "";
+      document.getElementById("item-link").value = item.link || "";
+      if (document.getElementById("item-pdf")) document.getElementById("item-pdf").value = "";
+      document.getElementById("item-desc").value = item.description || "";
+      document.getElementById("item-points").value = item.points || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearItemForm() {
+      document.getElementById("item-id").value = "";
+      document.getElementById("item-title").value = "";
+      document.getElementById("item-subtitle").value = "";
+      document.getElementById("item-link").value = "";
+      if (document.getElementById("item-pdf")) document.getElementById("item-pdf").value = "";
+      document.getElementById("item-desc").value = "";
+      document.getElementById("item-points").value = "";
+    }
+
+    async function saveItem() {
+      const id = document.getElementById("item-id").value;
+      let linkUrl = document.getElementById("item-link").value;
+      const pdfInput = document.getElementById("item-pdf");
+
+      if (pdfInput && pdfInput.files.length > 0) {
+        const formData = new FormData();
+        formData.append("pdf_file", pdfInput.files[0]);
+        const upRes = await fetch("/api/upload", { method: "POST", body: formData });
+        const upData = await upRes.json();
+        if (!upRes.ok) {
+          alert(upData.error || "PDF upload failed");
+          return;
+        }
+        linkUrl = upData.url;
+      }
+
+      const payload = {
+        section: document.getElementById("item-section").value,
+        title: document.getElementById("item-title").value,
+        subtitle: document.getElementById("item-subtitle").value,
+        link: linkUrl,
+        description: document.getElementById("item-desc").value,
+        points: document.getElementById("item-points").value
+      };
+      const url = id ? `/api/items/${id}` : "/api/items";
+      const method = id ? "PUT" : "POST";
+
+      await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      clearItemForm();
+      loadPortfolio();
+    }
+
+    async function deleteItem(id) {
+      if (!confirm("Delete this entry?")) return;
+      if (id < 0) {
+        const item = allItems.find(i => i.id === id);
+        if (item) {
+          const key = itemKey(item);
+          if (!hiddenFallbackKeys.includes(key)) {
+            hiddenFallbackKeys.push(key);
+            localStorage.setItem("hiddenFallbackKeys", JSON.stringify(hiddenFallbackKeys));
+          }
+        }
+        loadPortfolio();
+        return;
+      }
+      await fetch(`/api/items/${id}`, { method: "DELETE" });
+      loadPortfolio();
+    }
+
+    loadPortfolio();
+  </script>
+</body>
+</html>
